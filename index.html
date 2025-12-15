@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Повний приклад HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+
+        /* Форми */
+        form {
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 15px;
+            border: 2px solid #34495e;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select, textarea, button {
+            margin-top: 5px;
+            padding: 5px;
+            width: 300px;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+
+        /* Анімації */
+        .animation-box {
+            width: 400px;
+            height: 50px;
+            border: 2px solid #2c3e50;
+            overflow: hidden;
+            margin-top: 10px;
+            position: relative;
+            background: #fff;
+        }
+        .move-text {
+            position: absolute;
+            white-space: nowrap;
+            animation: slide 6s linear infinite;
+            font-weight: bold;
+            font-size: 18px;
+            color: #e74c3c;
+        }
+        @keyframes slide {
+            0% { left: 100%; }
+            100% { left: -100%; }
+        }
+
+        /* Блоки */
+        .block {
+            border: 2px solid #34495e;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #fff;
+        }
+        .block1 { background-color: #e74c3c; }
+        .block2 { background-color: #3498db; }
+        .block3 { background-color: #2ecc71; }
+        .block4 { background-color: #f1c40f; color: #000; }
+        .nested {
+            border: 2px dashed #fff;
+            padding: 15px;
+            margin: 10px auto;
+        }
+        .nested div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+            border: 1px solid #fff;
+            margin: 5px;
+        }
+
+        /* Структура сайту */
+        header, nav, aside, main, footer {
+            padding: 15px;
+        }
+        header {
+            background: #34495e;
+            color: #fff;
+            text-align: center;
+        }
+        nav {
+            background: #3498db;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        aside {
+            background: #2ecc71;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        main {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        footer {
+            background: #34495e;
+            color: #fff;
+            text-align: center;
+        }
+        a {
+            color: #fff;
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Мій навчальний сайт</h1>
+    </header>
+
+    <nav>
+        <h3>Навігація по тексту</h3>
+        <a href="#section1">Вступ</a>
+        <a href="#section2">Основна частина</a>
+        <a href="#section3">Висновок</a>
+    </nav>
+
+    <aside>
+        <h3>Додатково</h3>
+        <p>Тут можна розмістити додаткову інформацію або посилання.</p>
+    </aside>
+
+    <main>
+        <!-- Форми -->
+        <h2>Форми з JavaScript</h2>
+
+        <form id="sumForm">
+            <label>Число 1: <input type="number" id="num1" required></label>
+            <label>Число 2: <input type="number" id="num2" required></label>
+            <button type="button" onclick="calculateSum()">Обчислити суму</button>
+            <div class="result" id="sumResult"></div>
+        </form>
+
+        <form id="fruitForm">
+            <label>Оберіть фрукт:
+                <select id="fruit">
+                    <option value="яблуко">Яблуко</option>
+                    <option value="банан">Банан</option>
+                    <option value="апельсин">Апельсин</option>
+                </select>
+            </label>
+            <button type="button" onclick="showFruit()">Показати вибір</button>
+            <div class="result" id="fruitResult"></div>
+        </form>
+
+        <form id="messageForm">
+            <label>Введіть повідомлення:
+                <textarea id="message" rows="4" cols="40" placeholder="Напишіть щось..."></textarea>
+            </label>
+            <button type="button" onclick="showMessage()">Відправити</button>
+            <div class="result" id="messageResult"></div>
+        </form>
+
+        <!-- Анімації -->
+        <h2>Анімації</h2>
+
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            Це текст, що рухається за допомогою тега &lt;marquee&gt;! 🚀
+        </marquee>
+
+        <div class="animation-box">
+            <div class="move-text">
+                Це текст, що рухається за допомогою CSS animation! ✨
+            </div>
+        </div>
+
+        <!-- Блоки -->
+        <h2>Блоки з вкладеннями</h2>
+        <div class="block block1">Простий червоний блок</div>
+
+        <div class="block block2">
+            Зовнішній синій блок
+            <div class="nested block3">
+                Вкладений зелений блок
+                <div class="nested block4">
+                    Ще один внутрішній жовтий блок
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-around;">
+            <div class="block block1" style="width: 30%;">Блок 1</div>
+            <div class="block block2" style="width: 30%;">Блок 2</div>
+            <div class="block block3" style="width: 30%;">Блок 3</div>
+        </div>
+
+        <!-- Текст для структури сайту -->
+        <h2 id="section1">Вступ</h2>
+        <p>
+            Це приклад великого тексту, де демонструється робота з заголовками та структурою HTML. 
+            Використання семантичних тегів допомагає структурувати сторінку для користувачів та пошукових систем.
+        </p>
+
+        <h2 id="section2">Основна частина</h2>
+        <article>
+            <h3>Підрозділ 1</h3>
+            <p>
+                HTML дозволяє створювати різноманітні блоки контенту. Використовуючи теги <code>&lt;section&gt;</code> та <code>&lt;article&gt;</code>, ми можемо логічно організувати текст.
+            </p>
+        </article>
+        <article>
+            <h3>Підрозділ 2</h3>
+            <p>
+                Семантичні теги такі як <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code> роблять сайт зрозумілим для користувачів та програмного забезпечення.
+            </p>
+        </article>
+
+        <h2 id="section3">Висновок</h2>
+        <p>
+            Використання правильної структури HTML, семантичних тегів та навігації робить сайт зручним, зрозумілим і доступним. Це також полегшує роботу з CSS та JavaScript.
+        </p>
+
+    </main>
+
+    <footer>
+        &copy; 2025 Мій навчальний сайт
+    </footer>
+
+    <script>
+        function calculateSum() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const sum = num1 + num2;
+            document.getElementById('sumResult').innerText = "Сума: " + sum;
+        }
+
+        function showFruit() {
+            const fruit = document.getElementById('fruit').value;
+            document.getElementById('fruitResult').innerText = "Ви обрали: " + fruit;
+        }
+
+        function showMessage() {
+            const message = document.getElementById('message').value;
+            if (message.trim() === "") {
+                document.getElementById('messageResult').innerText = "Будь ласка, введіть повідомлення!";
+            } else {
+                document.getElementById('messageResult').innerText = "Ваше повідомлення: " + message;
+            }
+        }
+    </script>
+
+</body>
+</html>
